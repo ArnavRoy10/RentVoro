@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentVoro — Borrow Smarter, Lend Easier</title>
+    <meta name="description" content="Why buy it when your neighbor already owns one? RentVoro connects people nearby who want to borrow, lend, and save money — free to join, no subscriptions, no clutter.">
+
+    <link rel="canonical" href="https://borrow-buddy-sell.vercel.app/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://borrow-buddy-sell.vercel.app/">
+    <meta property="og:title" content="RentVoro — Borrow Smarter, Lend Easier">
+    <meta property="og:description" content="Own less, access more. Borrow what you need from people nearby, and earn by lending out what you don't use.">
+    <meta property="og:image" content="https://borrow-buddy-sell.vercel.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RentVoro — Borrow Smarter, Lend Easier">
+    <meta name="twitter:description" content="Own less, access more. Borrow what you need, lend what you don't.">
+    <meta name="twitter:image" content="https://borrow-buddy-sell.vercel.app/og-image.png">
+    
+    <!-- Font Awesome — deferred: icons aren't needed for first paint, and this
+         cuts one render-blocking request off the critical path -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <!-- Display font for a bolder, premium headline feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files — kept blocking: these affect the visible hero/nav on first paint -->
+    <link rel="stylesheet" href="styles.css?v=12">
+    <link rel="stylesheet" href="bottom-nav.css?v=10">
+    <link rel="stylesheet" href="premium.css">
+    <link rel="stylesheet" href="home-hero-fx.css">
+    <!-- RentVoro UX modules — deferred: none of these affect what's on
+         screen at first paint (loading skeletons, empty states, onboarding
+         modal, PWA install banner all only appear after interaction/JS runs) -->
+    <link rel="stylesheet" href="skeletons.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="empty-states.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="onboarding.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="pwa.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="skeletons.css">
+        <link rel="stylesheet" href="empty-states.css">
+        <link rel="stylesheet" href="onboarding.css">
+        <link rel="stylesheet" href="pwa.css">
+    </noscript>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0e6b57">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "RentVoro",
+      "url": "https://borrow-buddy-sell.vercel.app",
+      "description": "A peer-to-peer marketplace to borrow and lend everyday items with people nearby.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://borrow-buddy-sell.vercel.app/browse.html?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "RentVoro",
+      "url": "https://borrow-buddy-sell.vercel.app",
+      "logo": "https://borrow-buddy-sell.vercel.app/icons/icon-512.png"
+    }
+    </script>
+    <link rel="stylesheet" href="premium-ui.css?v=1">
+    <link rel="stylesheet" href="space-scroll.css?v=5">
+</head>
+<body class="landing">
+    <!-- Navigation -->
+    <nav class="navbar navbar-landing">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 19a9 9 0 1 1 8 13" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M33 29a9 9 0 1 1-8-13" stroke="#fff" stroke-width="4.2" stroke-linecap="round" opacity="0.65"/><path d="M19 15l-4 4 4 4" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 33l4-4-4-4" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/></svg></span>
+                <span>RentVoro</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="browse.html" class="nav-item">Browse</a>
+                <a href="#how" class="nav-item">How it works</a>
+                <a href="about.html" class="nav-item">About</a>
+                <a href="login.html" class="nav-item nav-item-button"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="signup.html" class="nav-item nav-item-button-primary">Sign Up</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="page-3d-wrap">
+        <div class="page-3d-orbs" aria-hidden="true">
+            <span class="liquid-blob blob-a" style="top:0%; left:-8%;"></span>
+            <span class="liquid-blob blob-b" style="top:12%; right:-8%;"></span>
+            <span class="liquid-blob blob-c" style="top:34%; left:-10%;"></span>
+            <span class="liquid-blob blob-d" style="top:48%; right:6%;"></span>
+            <span class="liquid-blob blob-a" style="top:66%; right:-10%; animation-delay:-6s;"></span>
+            <span class="liquid-blob blob-b" style="top:82%; left:-6%; animation-delay:-3s;"></span>
+        </div>
+
+    <!-- Hero Section -->
+    <div class="hx-track" id="hxTrack">
+    <section class="hx">
+        <div class="hx-video" aria-hidden="true"><canvas id="hxCanvas"></canvas></div>
+        <div class="hx-copy">
+            <h1 class="hero-title">Borrow More<span class="hx-dot">.</span><br>Own Less<span class="hx-dot">.</span></h1>
+            <p class="hx-sub">Borrow what you need.<br>Lend what you own.</p>
+            <div class="hx-cta">
+                <a href="browse.html" class="btn btn-large btn-primary">Explore marketplace <i class="fas fa-arrow-right"></i></a>
+                <a href="lend.html" class="btn btn-large btn-secondary">Start lending <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <a href="#how" class="hx-scroll"><i class="fas fa-arrow-down"></i> Scroll to explore</a>
+        <span class="hx-discover">Discover the marketplace</span>
+    </section>
+    </div>
+
+    <!-- Features Section: pinned scroll stage. The six cards ride on the video's three glass
+         cards (first 3, then the other 3 after scrolling); static grid when JS/stage is off. -->
+    <div class="fx-track" id="fxTrack">
+        <section class="features fx-stage" id="fxStage">
+            <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+            <div class="fx-head">
+                <div class="section-header">
+                    <h2>Why Choose <span class="gradient-text">RentVoro</span>?</h2>
+                    <p>Everything you need to share and borrow with confidence</p>
+                </div>
+            </div>
+            <div class="features-grid fx-cards" id="fxCards">
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure Transactions</h3>
+                <p>Security deposits and verified users ensure your items are protected</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>In-App Chat</h3>
+                <p>Communicate directly with borrowers and lenders through our messaging system</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Easy Scheduling</h3>
+                <p>Set flexible borrow dates and manage your items effortlessly</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Rating System</h3>
+                <p>Build trust with ratings and reviews from the community</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <h3>Save Money</h3>
+                <p>Borrow instead of buying and earn by lending your unused items</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Eco-Friendly</h3>
+                <p>Reduce waste and carbon footprint by sharing resources</p>
+            </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Screenshots Section -->
+    <section class="showcase">
+        <div class="showcase-orbs" aria-hidden="true">
+            <span class="liquid-blob blob-a" style="top:-10%; left:-6%;"></span>
+            <span class="liquid-blob blob-b" style="top:10%; right:-8%;"></span>
+            <span class="liquid-blob blob-c" style="bottom:-14%; left:20%;"></span>
+            <span class="liquid-blob blob-d" style="bottom:6%; right:14%;"></span>
+        </div>
+        <div class="showcase-inner">
+            <div class="section-header reveal">
+                <h2 style="color:#fff">See it in <span class="gradient-text">action</span></h2>
+                <p style="color:rgba(226,232,240,0.7)">A look inside RentVoro</p>
+            </div>
+            <div class="showcase-grid reveal-group">
+                <div class="showcase-card tilt-3d" data-tilt-max="5">
+                    <div class="showcase-chrome">
+                        <span class="chrome-dot dot-red"></span>
+                        <span class="chrome-dot dot-yellow"></span>
+                        <span class="chrome-dot dot-green"></span>
+                    </div>
+                    <div class="showcase-media">
+                        <img src="browse.png" alt="Browse Items" loading="lazy">
+                    </div>
+                    <div class="showcase-body">
+                        <p class="showcase-title">🔍 Browse Items</p>
+                        <p class="showcase-desc">Search and filter by category, price and condition</p>
+                    </div>
+                </div>
+
+                <div class="showcase-card tilt-3d" data-tilt-max="5">
+                    <div class="showcase-chrome">
+                        <span class="chrome-dot dot-red"></span>
+                        <span class="chrome-dot dot-yellow"></span>
+                        <span class="chrome-dot dot-green"></span>
+                    </div>
+                    <div class="showcase-media">
+                        <img src="dashboard.png" alt="Dashboard" loading="lazy">
+                    </div>
+                    <div class="showcase-body">
+                        <p class="showcase-title">📊 Dashboard</p>
+                        <p class="showcase-desc">Track borrows, lends, requests and earnings</p>
+                    </div>
+                </div>
+
+                <div class="showcase-card tilt-3d" data-tilt-max="5">
+                    <div class="showcase-chrome">
+                        <span class="chrome-dot dot-red"></span>
+                        <span class="chrome-dot dot-yellow"></span>
+                        <span class="chrome-dot dot-green"></span>
+                    </div>
+                    <div class="showcase-media">
+                        <img src="messages.png" alt="Messaging" loading="lazy">
+                    </div>
+                    <div class="showcase-body">
+                        <p class="showcase-title">💬 Messaging</p>
+                        <p class="showcase-desc">Chat directly with lenders and borrowers</p>
+                    </div>
+                </div>
+
+                <div class="showcase-card tilt-3d" data-tilt-max="5">
+                    <div class="showcase-chrome">
+                        <span class="chrome-dot dot-red"></span>
+                        <span class="chrome-dot dot-yellow"></span>
+                        <span class="chrome-dot dot-green"></span>
+                    </div>
+                    <div class="showcase-media">
+                        <img src="add-item.png" alt="List an Item" loading="lazy">
+                    </div>
+                    <div class="showcase-body">
+                        <p class="showcase-title">➕ List an Item</p>
+                        <p class="showcase-desc">Add items with photos, pricing and pickup details</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="how-it-works">
+        <div class="section-header reveal">
+            <h2>How It <span class="gradient-text">Works</span></h2>
+            <p>Get started in three simple steps</p>
+        </div>
+
+        <div class="steps-container reveal-group">
+            <div class="step glass-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3>Sign Up</h3>
+                <p>Create your free account in seconds and join our community</p>
+            </div>
+
+            <div class="step-connector">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+
+            <div class="step glass-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Browse & Request</h3>
+                <p>Find items you need or list items you want to share</p>
+            </div>
+
+            <div class="step-connector">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+
+            <div class="step glass-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Share & Earn</h3>
+                <p>Complete transactions and build your community reputation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="section-header reveal">
+            <h2>Popular <span class="gradient-text">Categories</span></h2>
+            <p>Explore items across different categories</p>
+        </div>
+
+        <div class="categories-grid reveal-group">
+            <div class="category-card glass-card tilt-3d" data-tilt-max="5">
+                <i class="fas fa-laptop"></i>
+                <h3>Electronics</h3>
+                <p>Cameras, laptops, gadgets</p>
+            </div>
+
+            <div class="category-card glass-card tilt-3d" data-tilt-max="5">
+                <i class="fas fa-book"></i>
+                <h3>Books</h3>
+                <p>Textbooks, novels, guides</p>
+            </div>
+
+            <div class="category-card glass-card tilt-3d" data-tilt-max="5">
+                <i class="fas fa-tools"></i>
+                <h3>Tools</h3>
+                <p>Power tools, equipment</p>
+            </div>
+
+            <div class="category-card glass-card tilt-3d" data-tilt-max="5">
+                <i class="fas fa-football-ball"></i>
+                <h3>Sports</h3>
+                <p>Bikes, gear, equipment</p>
+            </div>
+
+            <div class="category-card glass-card tilt-3d" data-tilt-max="5">
+                <i class="fas fa-pencil-alt"></i>
+                <h3>Stationery</h3>
+                <p>Art supplies, notebooks</p>
+            </div>
+
+            <div class="category-card glass-card tilt-3d" data-tilt-max="5">
+                <i class="fas fa-ellipsis-h"></i>
+                <h3>Others</h3>
+                <p>And much more!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content reveal-scale">
+            <h2>Ready to Start Sharing?</h2>
+            <p>Be among the first in your community to borrow smarter and earn from what you own</p>
+            <a href="signup.html" class="btn btn-large btn-white btn-glow">
+                <i class="fas fa-rocket"></i> Get Started Now
+            </a>
+        </div>
+    </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-exchange-alt"></i> RentVoro</h3>
+                <p>Own less, access more. Built by Arnav Roy, Diphu.</p>
+                <p style="font-size:0.8rem;margin-top:0.5rem"><a href="mailto:arnavbhi5@gmail.com" style="color:inherit">arnavbhi5@gmail.com</a></p>
+                <div class="social-links">
+                    <a href="https://instagram.com/arnav_09865/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <a href="browse.html">Browse Items</a>
+                <a href="signup.html">Sign Up</a>
+                <a href="login.html">Login</a>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="terms.html">Terms of Service</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 RentVoro Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Navigation Toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Auto-redirect if already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            // Show quick access to dashboard
+            const loginBtn = document.querySelector('.nav-item-button');
+            if (loginBtn) {
+                loginBtn.textContent = 'Dashboard';
+                loginBtn.href = 'dashboard-enhanced.html';
+                loginBtn.innerHTML = '<i class="fas fa-th-large"></i> Dashboard';
+            }
+        }
+    </script>
+    <script src="storage-sync.js"></script>
+    <script src="premium.js"></script>
+    <script src="home-hero-fx.js"></script>
+    <script src="bottom-nav.js"></script>
+    <script src="skeletons.js"></script>
+    <script src="empty-states.js"></script>
+    <script src="onboarding.js"></script>
+    <script src="pwa.js"></script>
+    <script src="console-brand.js"></script>
+    <script src="hero-scroll.js" defer></script>
+    <script src="space-scroll.js?v=8" defer></script>
+</body>
+</html>

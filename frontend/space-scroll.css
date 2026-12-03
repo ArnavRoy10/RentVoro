@@ -1,0 +1,93 @@
+/* ============================================================
+   RentVoro — home page scroll scene (index.html)
+   1. #fxTrack: pinned "Why Choose" stage. A canvas plays frames3/ and the six
+      feature cards ride on the video's three glass cards (3 + 3).
+   2. .bx-bg: fixed space background for the sections below.
+   Loads after premium-ui.css.
+   ============================================================ */
+
+/* ---------- Hero seam: let the hero scene dissolve instead of ending on a hard edge ---------- */
+.hx::after { display: none !important; }
+@media (min-width: 901px) {
+  .hx-video {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%), linear-gradient(to bottom, #000 80%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 30%), linear-gradient(to bottom, #000 80%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+/* ---------- Fixed background for everything below the Features stage ---------- */
+.bx-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0; will-change: opacity; background: #050a1a;
+}
+.bx-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bx-scrim {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 50%, rgba(5, 10, 26, .05), rgba(5, 10, 26, .55) 100%),
+    linear-gradient(180deg, rgba(5, 10, 26, .5) 0%, rgba(5, 10, 26, .2) 35%, rgba(5, 10, 26, .2) 65%, rgba(5, 10, 26, .6) 100%);
+}
+.page-3d-wrap > section, .page-3d-wrap > .hx-track { position: relative; z-index: 1; }
+.page-3d-wrap > .fx-track { position: relative; z-index: 2; }
+.page-3d-orbs, .showcase-orbs, .features-rope-decor { display: none !important; }
+footer, .footer { position: relative; z-index: 2; }
+
+.showcase, .how-it-works, .categories { padding-block: clamp(4rem, 9vh, 7rem); }
+.section-header { text-shadow: 0 2px 24px rgba(0, 0, 0, .55); }
+
+/* ---------- Glass cards on the space scene ---------- */
+body.landing .feature-card,
+body.landing .step,
+body.landing .category-card,
+body.landing .showcase-card {
+  background: linear-gradient(160deg, rgba(22, 38, 92, .6), rgba(8, 14, 40, .7)) !important;
+  border: 1px solid rgba(140, 175, 255, .28) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 28px 60px -26px rgba(30, 80, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .14) !important;
+}
+body.landing .feature-card:hover, body.landing .category-card:hover, body.landing .showcase-card:hover {
+  border-color: rgba(120, 220, 255, .65) !important;
+  box-shadow: 0 34px 70px -24px rgba(56, 189, 248, .55), inset 0 1px 0 rgba(255, 255, 255, .2) !important;
+}
+body.landing .feature-card h3, body.landing .step h3, body.landing .category-card h3,
+body.landing .showcase-title { color: #f2f5ff !important; }
+body.landing .step-connector { color: #7dd3fc; }
+
+/* ---------- Features: static layout (default / mobile / reduced motion) ---------- */
+.fx-canvas { display: none; }
+.fx-track:not(.fx-live) .features { padding-block: clamp(4rem, 9vh, 7rem); }
+
+/* ---------- Features: live pinned stage ---------- */
+.fx-track.fx-live { position: relative; height: 640vh; margin-top: -38vh; }
+.fx-live .fx-stage { max-width: none !important; width: 100% !important; margin: 0 !important; }
+.fx-live .fx-stage {
+  position: sticky; top: 0; height: 100vh; padding: 0 !important; overflow: hidden; background: #050a1a;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fx-fade, 0px), #000 calc(100% - var(--fx-fade-b, 0px)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fx-fade, 0px), #000 calc(100% - var(--fx-fade-b, 0px)), transparent 100%);
+}
+.fx-live .fx-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-live .fx-head { position: absolute; z-index: 2; left: 0; right: 0; top: 33vh; text-align: center; pointer-events: none; will-change: opacity; }
+.fx-live .fx-head .section-header { margin: 0; }
+.fx-live .fx-cards { position: absolute; z-index: 3; inset: 0; margin: 0 !important; padding: 0 !important; display: block !important; pointer-events: none; max-width: none; }
+.fx-live .fx-cards .feature-card {
+  position: absolute; box-sizing: border-box; margin: 0 !important; opacity: 0; pointer-events: auto;
+  display: flex; flex-direction: column; justify-content: center; text-align: left; overflow: hidden;
+  padding: 1.15em 1.2em !important; border-radius: 1.1em !important; font-size: var(--fs, 14px);
+  transform-origin: 50% 50%; will-change: transform, opacity;
+}
+.fx-live .fx-cards .feature-icon { width: 2.8em !important; height: 2.8em !important; margin: 0 0 .85em !important; border-radius: .8em !important; font-size: 1em !important; display: grid; place-items: center; flex: none; }
+.fx-live .fx-cards .feature-icon i { font-size: 1.2em !important; }
+.fx-live .fx-cards .feature-card h3 { font-size: 1.3em !important; line-height: 1.2; margin: 0 0 .4em !important; }
+.fx-live .fx-cards .feature-card p { font-size: .88em !important; line-height: 1.5; margin: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) { .bx-bg { transition: none; } }
+
+/* ---------- Meteor shower canvases ---------- */
+.bx-meteor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: block; }
+.fx-live .fx-stage > .bx-meteor { z-index: 1; }
+.fx-track:not(.fx-live) .fx-stage > .bx-meteor { display: none; }
+
+/* Supplied frames carry the cards: no floating HTML cards while the stage is live */
+.fx-live .fx-cards { display: none !important; }

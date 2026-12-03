@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RentVoro</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="bottom-nav.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <link rel="stylesheet" href="ai-assistant.css">
+    <link rel="stylesheet" href="premium.css">
+    
+    <style>
+        /* Override/Add Professional Dashboard Styles */
+        .dashboard-wrapper {
+            background-color: transparent;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .dashboard-hero {
+            background:
+                radial-gradient(60% 80% at 85% 100%, rgba(249, 115, 22, 0.22), transparent 60%),
+                radial-gradient(120% 140% at 10% -10%, #1e293b 0%, #0f172a 55%, #0a0f1e 100%);
+            border: 1px solid rgba(249, 115, 22, 0.15);
+            border-radius: 16px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-hero::after {
+            content: '';
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #f97316, #ef4444, #f97316, transparent);
+            opacity: 0.8;
+        }
+
+        .hero-decor {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .hero-decor span {
+            position: absolute;
+            display: block;
+        }
+
+        .hero-decor .decor-circle {
+            width: 90px;
+            height: 90px;
+            border: 1.5px dashed rgba(249, 115, 22, 0.35);
+            border-radius: 50%;
+            top: -20px;
+            right: 14%;
+        }
+
+        .hero-decor .decor-square {
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid rgba(148, 163, 184, 0.4);
+            border-radius: 4px;
+            top: 65%;
+            right: 6%;
+            transform: rotate(18deg);
+        }
+
+        .hero-decor .decor-triangle {
+            width: 0;
+            height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-bottom: 12px solid rgba(249, 115, 22, 0.45);
+            top: 20%;
+            right: 22%;
+        }
+
+        .hero-decor .decor-dot {
+            width: 7px;
+            height: 7px;
+            background: rgba(249, 115, 22, 0.5);
+            border-radius: 50%;
+            bottom: 18%;
+            right: 30%;
+        }
+
+        .hero-eyebrow-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fb923c;
+            background: rgba(249, 115, 22, 0.12);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
+        }
+
+        .hero-header, .hero-stats-grid, .hero-charts-grid {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================================
+           Floating widget-cluster illustration (right side of hero)
+           ============================================================ */
+        .hero-top-row {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-illustration-cluster {
+            position: relative;
+            height: 260px;
+            display: block;
+        }
+
+        .hero-illustration-cluster .deco-dotgrid {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            top: -6px;
+            right: 4px;
+            background-image: radial-gradient(rgba(148, 163, 184, 0.45) 1.4px, transparent 1.4px);
+            background-size: 10px 10px;
+            opacity: 0.7;
+        }
+
+        .hero-illustration-cluster .deco-triangle-lg {
+            position: absolute;
+            width: 0;
+            height: 0;
+            bottom: 18px;
+            left: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 14px solid rgba(249, 115, 22, 0.5);
+        }
+
+        .hero-illustration-cluster .deco-sq {
+            position: absolute;
+            border: 1.5px solid rgba(148, 163, 184, 0.4);
+            border-radius: 4px;
+        }
+
+        .hero-illustration-cluster .deco-sq-1 {
+            width: 14px;
+            height: 14px;
+            bottom: 40px;
+            right: 18px;
+            transform: rotate(12deg);
+        }
+
+        .hero-illustration-cluster .deco-sq-2 {
+            width: 10px;
+            height: 10px;
+            top: 4px;
+            left: 60px;
+            transform: rotate(-10deg);
+            border-color: rgba(249, 115, 22, 0.4);
+        }
+
+        .connector-lines {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .float-badge {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            animation: badgeFloat 5s ease-in-out infinite;
+        }
+
+        .badge-camera {
+            top: 6px;
+            left: 148px;
+            background: rgba(51, 65, 85, 0.9);
+            animation-delay: -1s;
+        }
+
+        .badge-play {
+            bottom: 88px;
+            left: 118px;
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            width: 44px;
+            height: 44px;
+            font-size: 1rem;
+            animation-delay: -2.4s;
+        }
+
+        .badge-chat {
+            bottom: 30px;
+            left: 172px;
+            background: rgba(51, 65, 85, 0.9);
+            animation-delay: -3.6s;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-8px); }
+        }
+
+        .float-card {
+            position: absolute;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .menu-card {
+            width: 130px;
+            top: -14px;
+            right: 130px;
+            padding: 0.9rem 0.85rem;
+            transform: rotate(-5deg);
+        }
+
+        .menu-card-header {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .menu-row {
+            height: 8px;
+            border: 1.5px dashed rgba(255, 255, 255, 0.25);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .earnings-card {
+            width: 200px;
+            top: 26px;
+            right: 0;
+            padding: 1rem 1.1rem;
+            transform: rotate(2deg);
+            z-index: 2;
+        }
+
+        .earnings-label {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.55);
+            margin: 0 0 0.15rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .earnings-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 0.6rem;
+        }
+
+        .earnings-value .up {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #4ade80;
+            vertical-align: middle;
+            margin-left: 0.3rem;
+        }
+
+        .earnings-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+        }
+
+        .earnings-spark {
+            flex: 1;
+            height: 30px;
+        }
+
+        .earnings-donut {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+        }
+
+        .earnings-donut svg { transform: rotate(-90deg); }
+
+        .earnings-donut-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .bar-card {
+            width: 128px;
+            bottom: 0;
+            right: 96px;
+            padding: 0.85rem 0.9rem;
+            transform: rotate(-3deg);
+        }
+
+        .bar-card-label {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.55);
+            margin: 0 0 0.5rem;
+        }
+
+        .bar-card-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 28px;
+            margin-bottom: 0.4rem;
+        }
+
+        .bar-card-bars span {
+            flex: 1;
+            border-radius: 2px;
+            background: linear-gradient(180deg, #fb923c, #ef4444);
+        }
+
+        .bar-card-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .hero-top-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-illustration-cluster {
+                display: none;
+            }
+        }
+
+        .dashboard-hero h1 {
+            font-size: 1.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-hero p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Stats Grid in Hero */
+        .hero-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .hero-stat-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 1rem;
+            min-width: 0;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .hero-stat-card:hover {
+            border-color: rgba(249, 115, 22, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .hero-stat-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-stat-icon {
+            width: 40px;
+            height: 40px;
+            background:
+                radial-gradient(circle at 30% 24%, rgba(255,255,255,0.4), rgba(255,255,255,0) 30%),
+                linear-gradient(135deg, #f97316, #ef4444);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+        }
+
+        .hero-stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .hero-stat-change {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.25rem;
+        }
+
+        /* Charts in Hero */
+        .hero-charts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .hero-chart-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-chart-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .chart-scroll-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 0.5rem;
+            width: 100%;
+        }
+
+        .chart-scroll-wrapper::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .chart-scroll-wrapper::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        .chart-scroll-wrapper::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.4);
+            border-radius: 4px;
+        }
+
+        #categoryChart {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .hero-charts-grid { display: none; }
+
+            .hero-stats-grid {
+                gap: 0.5rem;
+            }
+
+            .hero-stat-card {
+                padding: 0.6rem;
+                border-radius: 10px;
+            }
+
+            .hero-stat-header {
+                gap: 0.4rem;
+                margin-bottom: 0.3rem;
+            }
+
+            .hero-stat-icon {
+                width: 28px;
+                height: 28px;
+                border-radius: 6px;
+            }
+
+            .hero-stat-icon i {
+                font-size: 0.75rem;
+            }
+
+            .hero-stat-value {
+                font-size: 1.05rem;
+            }
+
+            .hero-stat-label {
+                font-size: 0.62rem;
+                line-height: 1.2;
+            }
+
+            .hero-stat-change {
+                font-size: 0.55rem;
+                margin-top: 0.15rem;
+            }
+
+            .user-stats-grid {
+                gap: 0.4rem;
+            }
+
+            .user-stat-card {
+                padding: 0.5rem;
+                border-radius: 8px;
+            }
+
+            .user-stat-header {
+                margin-bottom: 0.4rem;
+            }
+
+            .user-stat-icon {
+                width: 26px;
+                height: 26px;
+                border-radius: 6px;
+            }
+
+            .user-stat-icon i {
+                font-size: 0.7rem;
+            }
+
+            .user-stat-change {
+                font-size: 0.5rem;
+                padding: 0.15rem 0.3rem;
+            }
+
+            .user-stat-label {
+                font-size: 0.55rem;
+                margin-bottom: 0.15rem;
+            }
+
+            .user-stat-value {
+                font-size: 1rem;
+            }
+        }
+
+        /* Applied by JS when icon/badge gap gets too tight */
+        .user-stats-grid.compact-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .user-stats-grid.compact-grid .user-stat-card {
+            padding: 0.9rem;
+            border-radius: 10px;
+        }
+
+        .user-stats-grid.compact-grid .user-stat-header {
+            margin-bottom: 0.6rem;
+        }
+
+        .user-stats-grid.compact-grid .user-stat-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+        }
+
+        .user-stats-grid.compact-grid .user-stat-icon i {
+            font-size: 0.9rem;
+        }
+
+        .user-stats-grid.compact-grid .user-stat-change {
+            font-size: 0.65rem;
+            padding: 0.2rem 0.4rem;
+        }
+
+        .user-stats-grid.compact-grid .user-stat-label {
+            font-size: 0.75rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .user-stats-grid.compact-grid .user-stat-value {
+            font-size: 1.35rem;
+        }
+
+        /* User Stats Cards */
+        .user-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .user-stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            transition: box-shadow 0.2s;
+            min-width: 0;
+        }
+
+        .user-stat-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-stat-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .user-stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-stat-icon.green {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+
+        .user-stat-icon.blue {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+
+        .user-stat-icon.purple {
+            background-color: #e9d5ff;
+            color: #9333ea;
+        }
+
+        .user-stat-icon.orange {
+            background-color: #fed7aa;
+            color: #ea580c;
+        }
+
+        .user-stat-change {
+            font-size: 0.875rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .user-stat-change.positive {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .user-stat-change.negative {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .user-stat-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-stat-value {
+            font-size: 1.875rem;
+            font-weight: 600;
+            color: #111827;
+        }
+    </style>
+    <!-- RentVoro UX modules -->
+    <link rel="stylesheet" href="skeletons.css">
+    <link rel="stylesheet" href="empty-states.css">
+    <link rel="stylesheet" href="onboarding.css">
+    <link rel="stylesheet" href="pwa.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0e6b57">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="premium-ui.css?v=1">
+    <link rel="stylesheet" href="app-theme.css?v=1">
+    <script>document.documentElement.classList.add('bb-app');document.documentElement.setAttribute('data-page',(location.pathname.split('/').pop()||'').replace('.html',''))</script>
+</head>
+<body class="has-mesh-bg">
+    <div data-mesh-bg aria-hidden="true"></div>
+    <div class="dashboard-wrapper">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 19a9 9 0 1 1 8 13" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M33 29a9 9 0 1 1-8-13" stroke="#fff" stroke-width="4.2" stroke-linecap="round" opacity="0.65"/><path d="M19 15l-4 4 4 4" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 33l4-4-4-4" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/></svg></span>
+                    <span>RentVoro</span>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-item">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="browse.html" class="nav-item">
+                        <i class="fas fa-search"></i> Browse
+                    </a>
+                    <a href="dashboard-enhanced.html" class="nav-item active">
+                        <i class="fas fa-th-large"></i> Dashboard
+                    </a>
+                    <a href="lend.html" class="nav-item">
+                        <i class="fas fa-plus-circle"></i> Add Item
+                    </a>
+                    <a href="cart.html" class="nav-item">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="badge" id="cartBadge">0</span>
+                    </a>
+                    <a href="disputes.html" class="nav-item">
+                        <i class="fas fa-shield-halved"></i> Disputes
+                    </a>
+                    <a href="settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="#" onclick="logout()" class="nav-item">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+                <button class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container" style="max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem;">
+            <!-- Hero Panel -->
+            <div class="dashboard-hero">
+                <div class="hero-decor" aria-hidden="true">
+                    <span class="decor-circle"></span>
+                    <span class="decor-triangle"></span>
+                    <span class="decor-square"></span>
+                    <span class="decor-dot"></span>
+                </div>
+                <div class="hero-top-row">
+                    <div class="hero-header">
+                        <span class="hero-eyebrow-badge"><i class="fas fa-bolt"></i> Dashboard Overview</span>
+                        <h1>Welcome back, <span id="userName">User</span>!</h1>
+                        <p>Here's what's happening with your account today.</p>
+                    </div>
+
+                    <div class="hero-illustration-cluster" aria-hidden="true">
+                        <span class="deco-dotgrid"></span>
+                        <span class="deco-triangle-lg"></span>
+                        <span class="deco-sq deco-sq-1"></span>
+                        <span class="deco-sq deco-sq-2"></span>
+
+                        <svg class="connector-lines" viewBox="0 0 340 260">
+                            <path d="M136,148 C110,130 110,105 137,85 C150,75 160,68 168,60"
+                                  fill="none" stroke="rgba(249,115,22,0.4)" stroke-width="1.5"
+                                  stroke-dasharray="3 5" stroke-linecap="round"/>
+                        </svg>
+
+                        <div class="float-badge badge-camera"><i class="fas fa-camera"></i></div>
+                        <div class="float-badge badge-play"><i class="fas fa-play"></i></div>
+                        <div class="float-badge badge-chat"><i class="fas fa-comment-dots"></i></div>
+
+                        <div class="float-card menu-card">
+                            <div class="menu-card-header"><i class="fas fa-bars"></i></div>
+                            <div class="menu-row"></div>
+                            <div class="menu-row"></div>
+                            <div class="menu-row" style="width:60%"></div>
+                        </div>
+
+                        <div class="float-card earnings-card">
+                            <p class="earnings-label">Total Earnings</p>
+                            <h3 class="earnings-value">₹<span id="heroEarningsFloat">0</span><span class="up">↑ 25%</span></h3>
+                            <div class="earnings-row">
+                                <svg class="earnings-spark" viewBox="0 0 100 30" preserveAspectRatio="none">
+                                    <polyline points="0,24 15,20 30,26 45,10 60,16 75,6 100,4"
+                                              fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <div class="earnings-donut">
+                                    <svg viewBox="0 0 46 46">
+                                        <circle cx="23" cy="23" r="19" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="5"/>
+                                        <circle cx="23" cy="23" r="19" fill="none" stroke="url(#donutGrad)" stroke-width="5"
+                                                stroke-dasharray="119.4" stroke-dashoffset="89.5" stroke-linecap="round"/>
+                                        <defs>
+                                            <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#fb923c"/>
+                                                <stop offset="100%" stop-color="#ef4444"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <span class="earnings-donut-label">25%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="float-card bar-card">
+                            <p class="bar-card-label">Avg. Points</p>
+                            <div class="bar-card-bars">
+                                <span style="height:40%"></span>
+                                <span style="height:65%"></span>
+                                <span style="height:45%"></span>
+                                <span style="height:85%"></span>
+                                <span style="height:55%"></span>
+                            </div>
+                            <p class="bar-card-value">8.6</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid in Hero -->
+                <div class="hero-stats-grid">
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-header">
+                            <div class="hero-stat-icon">
+                                <i class="fas fa-chart-line" style="color: white;"></i>
+                            </div>
+                            <div>
+                                <div class="hero-stat-value" id="heroTotalItems">0</div>
+                            </div>
+                        </div>
+                        <div class="hero-stat-label">Total Items Listed</div>
+                        <div class="hero-stat-change">↑ Your active listings</div>
+                    </div>
+                    
+                    
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-header">
+                            <div class="hero-stat-icon">
+                                <i class="fas fa-award" style="color: white;"></i>
+                            </div>
+                            <div>
+                                <div class="hero-stat-value" id="heroAchievements">0</div>
+                            </div>
+                        </div>
+                        <div class="hero-stat-label">Successful Borrows</div>
+                        <div class="hero-stat-change">Items borrowed</div>
+                    </div>
+                    
+                    <div class="hero-stat-card">
+                        <div class="hero-stat-header">
+                            <div class="hero-stat-icon">
+                                <i class="fas fa-bolt" style="color: white;"></i>
+                            </div>
+                            <div>
+                                <div class="hero-stat-value" id="heroActiveTasks">0</div>
+                            </div>
+                        </div>
+                        <div class="hero-stat-label">Active Transactions</div>
+                        <div class="hero-stat-change">Items in use</div>
+                    </div>
+                </div>
+                
+                <!-- Charts in Hero -->
+                <div class="hero-charts-grid">
+                    <div class="hero-chart-card">
+                        <h3>Items by Category</h3>
+                        <div class="chart-scroll-wrapper">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User Statistics Cards -->
+            <div class="user-stats-grid">
+                <div class="user-stat-card">
+                    <div class="user-stat-header">
+                        <div class="user-stat-icon green">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <span class="user-stat-change positive">Active</span>
+                    </div>
+                    <div class="user-stat-label">Items Borrowed</div>
+                    <div class="user-stat-value" id="totalBorrowed">0</div>
+                </div>
+                
+                <div class="user-stat-card">
+                    <div class="user-stat-header">
+                        <div class="user-stat-icon blue">
+                            <i class="fas fa-hand-holding"></i>
+                        </div>
+                        <span class="user-stat-change positive">Earning</span>
+                    </div>
+                    <div class="user-stat-label">Items Lent Out</div>
+                    <div class="user-stat-value" id="totalLent">0</div>
+                </div>
+                
+                <div class="user-stat-card">
+                    <div class="user-stat-header">
+                        <div class="user-stat-icon purple">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <span class="user-stat-change positive">Pending</span>
+                    </div>
+                    <div class="user-stat-label">Open Requests</div>
+                    <div class="user-stat-value" id="pendingRequests">0</div>
+                </div>
+                
+                <div class="user-stat-card">
+                    <div class="user-stat-header">
+                        <div class="user-stat-icon orange">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="user-stat-change positive">Excellent</span>
+                    </div>
+                    <div class="user-stat-label">Your Rating</div>
+                    <div class="user-stat-value" id="userRating">5.0</div>
+                </div>
+            </div>
+
+            <!-- Referral Widget -->
+            <div id="referralWidgetContainer" style="margin-bottom: 2rem;"></div>
+
+                        
+            <!-- Recent Activity Table -->
+            <div class="table-container" style="background-color: white; border-radius: 12px; border: 1px solid #e5e7eb;">
+                <div class="table-header" style="padding: 1.5rem; border-bottom: 1px solid #e5e7eb;">
+                    <h2 class="table-title" style="font-size: 1.25rem; font-weight: 600; color: #111827;">Recent Activity</h2>
+                    <p class="table-subtitle" style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">Track and manage your transactions</p>
+                </div>
+                
+                <div class="table-wrapper" style="overflow-x: auto;">
+                    <table class="entries-table" id="activityTable">
+                        <thead style="background-color: #f9fafb; border-bottom: 1px solid #e5e7eb;">
+                            <tr>
+                                <th style="padding: 0.75rem 1.5rem; text-align: left; font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: 600;">ITEM</th>
+                                <th style="padding: 0.75rem 1.5rem; text-align: left; font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: 600;">USER</th>
+                                <th style="padding: 0.75rem 1.5rem; text-align: left; font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: 600;">STATUS</th>
+                                <th style="padding: 0.75rem 1.5rem; text-align: left; font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: 600;">TYPE</th>
+                                <th style="padding: 0.75rem 1.5rem; text-align: left; font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: 600;">DATE</th>
+                                <th style="padding: 0.75rem 1.5rem; text-align: left; font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: 600;">PROGRESS</th>
+                                <th style="padding: 0.75rem 1.5rem; text-align: left; font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: 600;">AMOUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityTableBody">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-exchange-alt"></i> RentVoro</h3>
+                <p>Share resources, build community</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="terms.html">Terms of Service</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com/arnav_09865/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 RentVoro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="auth.js"></script>
+    <script src="premium.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="ai-assistant.js"></script>
+    
+    <script>
+        // Mobile nav toggle
+        document.getElementById('navToggle')?.addEventListener('click', function() {
+            document.getElementById('navMenu')?.classList.toggle('active');
+        });
+
+        const MYITEMS_API_URL = self.RENTVORO_CONFIG.API_BASE_URL + '/api';
+
+        // Load Dashboard Data
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserStats();   // async — also calls initCharts after fetching items
+            loadActivityTable();
+            updateCartBadge();
+        });
+
+        async function loadUserStats() {
+            const username = localStorage.getItem('username') || 'User';
+            const profile  = JSON.parse(localStorage.getItem(`profile_${username}`) || '{}');
+
+            // Build full name — try profile first, then individual keys, then username
+            const firstName = profile.firstName || localStorage.getItem('firstName') || '';
+            const lastName  = profile.lastName  || localStorage.getItem('lastName')  || '';
+            const fullName  = [firstName, lastName].filter(Boolean).join(' ')
+                           || profile.fullName
+                           || username;
+
+            document.getElementById('userName').textContent = fullName;
+
+            // Fetch listed items from backend (source of truth) then sync to localStorage
+            let userItems = [];
+            try {
+                const res  = await fetch(`${MYITEMS_API_URL}/items/my-items?username=${encodeURIComponent(username)}`);
+                const data = await res.json();
+                if (res.ok && data.items) {
+                    userItems = data.items;
+                    localStorage.setItem(`items_${username}`, JSON.stringify(userItems));
+                }
+            } catch (e) {
+                userItems = JSON.parse(localStorage.getItem(`items_${username}`) || '[]');
+            }
+
+            const borrowed = JSON.parse(localStorage.getItem(`borrowed_${username}`) || '[]');
+            const lent     = JSON.parse(localStorage.getItem(`lent_${username}`) || '[]');
+            const requests = JSON.parse(localStorage.getItem(`requests_${username}`) || '[]');
+
+            document.getElementById('heroTotalItems').textContent    = userItems.length;
+            document.getElementById('heroAchievements').textContent  = borrowed.length;
+            document.getElementById('heroActiveTasks').textContent   =
+                borrowed.filter(b => b.status === 'active').length +
+                lent.filter(l => l.status === 'active').length;
+
+            document.getElementById('totalBorrowed').textContent     = borrowed.length;
+            document.getElementById('totalLent').textContent         = lent.length;
+            document.getElementById('pendingRequests').textContent   = requests.filter(r => r.status === 'pending').length;
+
+            let totalStars = 0, totalReviews = 0;
+            userItems.forEach(item => {
+                const reviews = JSON.parse(localStorage.getItem('reviews_' + (item.id || item._id)) || '[]');
+                reviews.forEach(r => { totalStars += (r.rating || 0); totalReviews++; });
+            });
+            document.getElementById('userRating').textContent = totalReviews > 0
+                ? (totalStars / totalReviews).toFixed(1) : '—';
+
+            initCharts(userItems);
+        }
+
+        function initCharts(userItems) {
+            const categoryCtx = document.getElementById('categoryChart');
+            if (!categoryCtx) return;
+
+            if (window._categoryChartInstance) {
+                window._categoryChartInstance.destroy();
+            }
+
+            const items = userItems || JSON.parse(localStorage.getItem(`items_${localStorage.getItem('username')}`) || '[]');
+
+            const ALL_CATEGORIES = [
+                { key: 'electronics', label: 'Electronics' },
+                { key: 'books',       label: 'Books'       },
+                { key: 'tools',       label: 'Tools'       },
+                { key: 'sports',      label: 'Sports'      },
+                { key: 'stationery',  label: 'Stationery'  },
+                { key: 'vehicles',    label: 'Vehicles'    },
+                { key: 'appliances',  label: 'Appliances'  },
+                { key: 'furniture',   label: 'Furniture'   },
+                { key: 'fashion',     label: 'Fashion'     },
+                { key: 'properties',  label: 'Properties'  },
+                { key: 'others',      label: 'Others'      }
+            ];
+
+            const counts = ALL_CATEGORIES.map(c =>
+                items.filter(i => i.category === c.key).length
+            );
+
+            // Each bar needs ~80px to fit label straight — total scrollable width
+            const barWidth = 80;
+            const canvasW  = ALL_CATEGORIES.length * barWidth;
+            const canvasH  = 220;
+            categoryCtx.width        = canvasW;
+            categoryCtx.height       = canvasH;
+            categoryCtx.style.width  = canvasW + 'px';
+            categoryCtx.style.height = canvasH + 'px';
+
+            window._categoryChartInstance = new Chart(categoryCtx, {
+                type: 'bar',
+                data: {
+                    labels: ALL_CATEGORIES.map(c => c.label),
+                    datasets: [{
+                        label: 'Items',
+                        data: counts,
+                        backgroundColor: counts.map(n =>
+                            n > 0 ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.22)'
+                        ),
+                        borderRadius: 8,
+                        borderSkipped: false,
+                        barPercentage: 0.75,
+                        categoryPercentage: 0.85
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.parsed.y} item${ctx.parsed.y !== 1 ? 's' : ''}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: {
+                                color: 'rgba(255,255,255,0.9)',
+                                font: { size: 11, weight: '500' },
+                                maxRotation: 0,
+                                minRotation: 0,
+                                autoSkip: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.12)', drawBorder: false },
+                            ticks: { color: 'rgba(255,255,255,0.85)', stepSize: 1, precision: 0 }
+                        }
+                    }
+                }
+            });
+        }
+
+        function loadActivityTable() {
+            const username = localStorage.getItem('username');
+            const borrowed = JSON.parse(localStorage.getItem(`borrowed_${username}`) || '[]');
+            const lent = JSON.parse(localStorage.getItem(`lent_${username}`) || '[]');
+            
+            const activities = [];
+            
+            borrowed.forEach(item => {
+                activities.push({
+                    itemName: item.itemName,
+                    user: item.owner,
+                    status: item.status || 'active',
+                    type: 'borrowed',
+                    date: item.borrowFrom,
+                    progress: calculateProgress(item.borrowFrom, item.borrowTo),
+                    amount: item.totalPaid || 0
+                });
+            });
+
+            lent.forEach(item => {
+                activities.push({
+                    itemName: item.itemName,
+                    user: item.borrower,
+                    status: item.status || 'active',
+                    type: 'lent',
+                    date: item.borrowFrom,
+                    progress: calculateProgress(item.borrowFrom, item.borrowTo),
+                    amount: item.totalEarned || 0
+                });
+            });
+
+            const tbody = document.getElementById('activityTableBody');
+            
+            if (activities.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 3rem; color: #6b7280;">
+                            <i class="fas fa-inbox" style="font-size: 3rem; opacity: 0.3; display: block; margin-bottom: 1rem;"></i>
+                            No recent activity
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = activities.slice(0, 6).map(activity => `
+                <tr style="border-bottom: 1px solid #e5e7eb; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f9fafb'" onmouseout="this.style.backgroundColor=''">
+                    <td style="padding: 1rem 1.5rem; font-size: 0.875rem; font-weight: 500; color: #111827;">${activity.itemName}</td>
+                    <td style="padding: 1rem 1.5rem; font-size: 0.875rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 32px; height: 32px; background: linear-gradient(135deg, #a855f7, #ec4899); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem;">
+                                ${getInitials(activity.user)}
+                            </div>
+                            <span style="color: #6b7280;">${activity.user}</span>
+                        </div>
+                    </td>
+                    <td style="padding: 1rem 1.5rem; font-size: 0.875rem;">
+                        <span class="status-badge ${activity.status}" style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.625rem; border-radius: 9999px; font-size: 0.75rem;">
+                            ${getStatusIcon(activity.status)}
+                            ${activity.status}
+                        </span>
+                    </td>
+                    <td style="padding: 1rem 1.5rem; font-size: 0.875rem;">
+                        <span class="priority-badge ${activity.type}" style="display: inline-flex; padding: 0.25rem 0.625rem; border-radius: 9999px; font-size: 0.75rem;">
+                            ${activity.type}
+                        </span>
+                    </td>
+                    <td style="padding: 1rem 1.5rem; font-size: 0.875rem; color: #6b7280;">${formatDate(activity.date)}</td>
+                    <td style="padding: 1rem 1.5rem; font-size: 0.875rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="flex: 1; background-color: #e5e7eb; border-radius: 9999px; height: 8px; width: 96px;">
+                                <div style="background-color: #2563eb; height: 8px; border-radius: 9999px; width: ${activity.progress}%;"></div>
+                            </div>
+                            <span style="font-size: 0.75rem; color: #6b7280;">${activity.progress}%</span>
+                        </div>
+                    </td>
+                    <td style="padding: 1rem 1.5rem; font-size: 0.875rem; font-weight: 600; color: ${activity.type === 'lent' ? '#059669' : '#2563eb'};">
+                        ${activity.type === 'lent' ? '+' : '-'}${String(activity.amount).startsWith('₹') ? activity.amount : '₹' + activity.amount}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getInitials(name) {
+            if (!name) return 'U';
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        }
+
+        function getStatusIcon(status) {
+            const icons = {
+                completed: '<i class="fas fa-check-circle" style="color: #059669;"></i>',
+                active: '<i class="fas fa-clock" style="color: #2563eb;"></i>',
+                pending: '<i class="fas fa-exclamation-circle" style="color: #ea580c;"></i>'
+            };
+            return icons[status] || '';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function calculateProgress(fromDate, toDate) {
+            const start = new Date(fromDate);
+            const end = new Date(toDate);
+            const now = new Date();
+            const total = end - start;
+            const elapsed = now - start;
+            return Math.min(100, Math.max(0, Math.round((elapsed / total) * 100)));
+        }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const badge = document.getElementById('cartBadge');
+            if (badge) {
+                badge.textContent = cart.length;
+                badge.style.display = cart.length > 0 ? 'inline-block' : 'none';
+            }
+        }
+    </script>
+    <script src="storage-sync.js"></script>
+    <script src="notifications.js"></script>
+    <script src="referral-system.js"></script>
+    <script src="dark-mode.js"></script>
+    <script src="bottom-nav.js"></script>
+    <script src="skeletons.js"></script>
+    <script src="empty-states.js"></script>
+    <script src="onboarding.js"></script>
+    <script src="pwa.js"></script>
+    <script>
+        // Switch user-stats-grid to 2x2 when the icon and the status badge
+        // in a card's header would get within 5px of touching each other.
+        (function () {
+            const grid = document.querySelector('.user-stats-grid');
+            if (!grid) return;
+            const container = grid.parentElement || grid;
+
+            function measureGapIn4ColLayout() {
+                // Always measure as if in the natural 4-column layout,
+                // so toggling compact mode never feeds back into the
+                // measurement (which would cause endless flip-flopping).
+                const wasCompact = grid.classList.contains('compact-grid');
+                if (wasCompact) grid.classList.remove('compact-grid');
+
+                const headers = grid.querySelectorAll('.user-stat-header');
+                let minGap = Infinity;
+                headers.forEach(function (header) {
+                    const icon = header.querySelector('.user-stat-icon');
+                    const badge = header.querySelector('.user-stat-change');
+                    if (!icon || !badge) return;
+                    const iconRect = icon.getBoundingClientRect();
+                    const badgeRect = badge.getBoundingClientRect();
+                    const gap = badgeRect.left - iconRect.right;
+                    if (gap < minGap) minGap = gap;
+                });
+
+                if (wasCompact) grid.classList.add('compact-grid');
+                return minGap;
+            }
+
+            function checkGap() {
+                const minGap = measureGapIn4ColLayout();
+                if (minGap === Infinity) return;
+
+                if (minGap <= 5) {
+                    grid.classList.add('compact-grid');
+                } else {
+                    grid.classList.remove('compact-grid');
+                }
+            }
+
+            let rafId = null;
+            function scheduleCheck() {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(checkGap);
+            }
+
+            window.addEventListener('resize', scheduleCheck);
+            window.addEventListener('load', scheduleCheck);
+            if (window.ResizeObserver) {
+                // Observe the container, not the grid itself — the
+                // container's width doesn't change when the grid's own
+                // column count toggles, so this can't self-trigger.
+                new ResizeObserver(scheduleCheck).observe(container);
+            }
+            scheduleCheck();
+        })();
+    </script>
+    <script src="console-brand.js"></script>
+    <script src="app-shell.js?v=1"></script>
+</body>
+</html>

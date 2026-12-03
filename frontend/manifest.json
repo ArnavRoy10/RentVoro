@@ -1,0 +1,22 @@
+{
+  "name": "RentVoro — Own Less, Access More",
+  "short_name": "RentVoro",
+  "description": "Borrow what you need and earn by lending what you don't use — right in your community.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f8",
+  "theme_color": "#0e6b57",
+  "categories": ["shopping", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Browse Items", "url": "./browse.html", "description": "Find something to borrow" },
+    { "name": "List an Item", "url": "./lend.html", "description": "Lend something out" },
+    { "name": "Dashboard", "url": "./dashboard-enhanced.html", "description": "Manage borrows, lends and requests" }
+  ]
+}

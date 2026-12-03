@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - RentVoro</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- RentVoro UX modules -->
+    <link rel="stylesheet" href="skeletons.css">
+    <link rel="stylesheet" href="empty-states.css">
+    <link rel="stylesheet" href="onboarding.css">
+    <link rel="stylesheet" href="pwa.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0e6b57">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="premium.css">
+    <link rel="stylesheet" href="premium-ui.css?v=1">
+    <link rel="stylesheet" href="app-theme.css?v=1">
+</head>
+<body class="has-mesh-bg">
+    <div data-mesh-bg aria-hidden="true"></div>
+    <nav class="navbar navbar-landing">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 19a9 9 0 1 1 8 13" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M33 29a9 9 0 1 1-8-13" stroke="#fff" stroke-width="4.2" stroke-linecap="round" opacity="0.65"/><path d="M19 15l-4 4 4 4" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 33l4-4-4-4" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/></svg></span>
+                <span>RentVoro</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="about.html" class="nav-item active">About</a>
+                <a href="contact.html" class="nav-item">Contact</a>
+                <a href="faq.html" class="nav-item">FAQ</a>
+                <a href="login.html" class="nav-item nav-item-button">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="signup.html" class="nav-item nav-item-button-primary">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="content-page" style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
+        <h1 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">About RentVoro</h1>
+        
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div style="margin-bottom: 3rem;">
+                <h2 style="color: var(--text-dark); margin-bottom: 1rem;">Our Mission</h2>
+                <p style="color: var(--text-gray); line-height: 1.8; font-size: 1.1rem;">
+                    RentVoro was built with one goal: help people save money by borrowing what they need, and help others earn by lending items they don't use. Why buy something you'll use once when your neighbour has one sitting idle?
+                </p>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h2 style="color: var(--text-dark); margin-bottom: 1rem;">Why RentVoro Exists</h2>
+                <p style="color: var(--text-gray); line-height: 1.8; font-size: 1.1rem;">
+                    Every household has items collecting dust — drills, cameras, camping gear, textbooks, appliances. At the same time, people nearby need exactly those things but don't want to spend money buying them. RentVoro connects both sides: borrowers save money, lenders earn from what they already own. Everyone wins.
+                </p>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h2 style="color: var(--text-dark); margin-bottom: 1rem;">Our Values</h2>
+                <div style="display: grid; gap: 1.5rem; margin-top: 1.5rem;">
+                    <div style="border-left: 4px solid var(--accent-blue); padding-left: 1.5rem;">
+                        <h3 style="color: var(--text-dark); margin-bottom: 0.5rem;">
+                            <i class="fas fa-piggy-bank" style="color: var(--accent-blue);"></i> Save Money
+                        </h3>
+                        <p style="color: var(--text-gray); line-height: 1.6;">
+                            Borrow what you need at a fraction of the cost of buying. Perfect for items you only need once or twice.
+                        </p>
+                    </div>
+
+                    <div style="border-left: 4px solid var(--accent-green); padding-left: 1.5rem;">
+                        <h3 style="color: var(--text-dark); margin-bottom: 0.5rem;">
+                            <i class="fas fa-coins" style="color: var(--accent-green);"></i> Earn from What You Own
+                        </h3>
+                        <p style="color: var(--text-gray); line-height: 1.6;">
+                            List items you rarely use and earn money every time someone borrows them. Turn idle possessions into passive income.
+                        </p>
+                    </div>
+
+                    <div style="border-left: 4px solid var(--accent-orange); padding-left: 1.5rem;">
+                        <h3 style="color: var(--text-dark); margin-bottom: 0.5rem;">
+                            <i class="fas fa-shield-alt" style="color: var(--accent-orange);"></i> Trust & Safety
+                        </h3>
+                        <p style="color: var(--text-gray); line-height: 1.6;">
+                            Secure payments via Razorpay, a built-in dispute system, and verified user accounts keep every transaction safe.
+                        </p>
+                    </div>
+
+                    <div style="border-left: 4px solid var(--primary-color); padding-left: 1.5rem;">
+                        <h3 style="color: var(--text-dark); margin-bottom: 0.5rem;">
+                            <i class="fas fa-leaf" style="color: var(--primary-color);"></i> Less Waste
+                        </h3>
+                        <p style="color: var(--text-gray); line-height: 1.6;">
+                            Sharing means fewer unnecessary purchases and less environmental waste. Good for your wallet, good for the planet.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h2 style="color: var(--text-dark); margin-bottom: 1rem;">Built by One Person</h2>
+                <div style="display:flex;align-items:center;gap:1.5rem;background:var(--bg-card, #f8fafc);border-radius:12px;padding:1.5rem;flex-wrap:wrap;">
+                    <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <span style="color:white;font-size:1.8rem;font-weight:700">A</span>
+                    </div>
+                    <div>
+                        <h3 style="margin:0 0 0.3rem;color:var(--text-dark)">Arnav Roy</h3>
+                        <p style="margin:0 0 0.3rem;color:var(--text-gray);font-size:0.9rem">Full Stack Developer · Diphu, Assam</p>
+                        <p style="margin:0;color:var(--text-gray);line-height:1.6;font-size:0.95rem">
+                            I built RentVoro solo because I saw a simple problem — people spending money on things they only need once, while others had exactly those things sitting unused. This platform is my solution to that.
+                        </p>
+                        <a href="https://instagram.com/arnav_09865/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:0.75rem;color:#e1306c;font-size:0.9rem;text-decoration:none;">
+                            <i class="fab fa-instagram"></i> @arnav_09865
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 3rem; border-radius: 16px; text-align: center; color: white; margin-top: 3rem;">
+                <h2 style="margin-bottom: 1rem;">Ready to Start?</h2>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem; opacity: 0.9;">
+                    Join RentVoro — borrow what you need, earn from what you have
+                </p>
+                <a href="signup.html" class="btn btn-large btn-white" style="display: inline-block;">
+                    <i class="fas fa-rocket"></i> Get Started Free
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-exchange-alt"></i> RentVoro</h3>
+                <p>Own less, access more. Built by Arnav Roy, Diphu.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/arnav_09865/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <a href="browse.html">Browse Items</a>
+                <a href="signup.html">Sign Up</a>
+                <a href="login.html">Login</a>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="terms.html">Terms of Service</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 RentVoro. Built by Arnav Roy, Diphu, Assam.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+    </script>
+    <script src="storage-sync.js"></script>
+    <script src="skeletons.js"></script>
+    <script src="empty-states.js"></script>
+    <script src="onboarding.js"></script>
+    <script src="pwa.js"></script>
+    <script src="console-brand.js"></script>
+    <script src="premium.js"></script>
+</body>
+</html>
