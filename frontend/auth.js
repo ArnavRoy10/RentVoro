@@ -628,7 +628,7 @@ function calculatePasswordStrength(password) {
 }
 
 // Social handlers - Google OAuth
-// ⚠️ FLOW: Frontend(5500) → Backend(5000) → Google → Backend(5000) → Frontend(5500)
+// FLOW: Frontend → Backend → Google → Backend → Frontend
 const AUTH_API_URL = self.RENTVORO_CONFIG.API_BASE_URL;
 
 async function handleGoogleLogin() {
@@ -648,8 +648,9 @@ async function initiateGoogleOAuth() {
     });
 
     try {
-        // Step 1: Check if backend is running on port 5000
-        const health = await fetch(`${AUTH_API_URL}/health`, { signal: AbortSignal.timeout(3000) });
+        // Step 1: Check that the backend is reachable. The wait is long (60s)
+        // because a free-tier host can take up to a minute to wake from sleep.
+        const health = await fetch(`${AUTH_API_URL}/health`, { signal: AbortSignal.timeout(60000) });
 
         if (!health.ok) throw new Error('Backend not healthy');
 
@@ -692,15 +693,8 @@ function showGoogleError(type) {
 
     if (type === 'backend_offline') {
         box.innerHTML = `
-            <strong>⚠️ Backend Server Not Running</strong><br><br>
-            You must start the backend server first:<br><br>
-            <code style="background:#fee2e2;padding:4px 8px;border-radius:4px;display:block;margin:4px 0;">cd backend</code>
-            <code style="background:#fee2e2;padding:4px 8px;border-radius:4px;display:block;margin:4px 0;">npm install</code>
-            <code style="background:#fee2e2;padding:4px 8px;border-radius:4px;display:block;margin:4px 0;">node server.js</code>
-            <br>
-            <strong>Also check:</strong> Google Cloud Console → Credentials → Authorized Redirect URIs must include:<br>
-            <code style="background:#fee2e2;padding:4px 8px;border-radius:4px;display:block;margin:4px 0;word-break:break-all;">http://localhost:5000/api/auth/google/callback</code>
-            <small style="color:#991b1b;">❌ NOT http://localhost:5500/... — that causes the 404 error</small>
+            <strong>⚠️ Server is not responding</strong><br><br>
+            The server may be waking up. Please wait a few seconds and try again.
         `;
     } else {
         box.innerHTML = `<strong>❌ Google Sign-In Failed</strong><br>Please try again or use email/password login.`;
