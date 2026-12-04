@@ -5,20 +5,16 @@ const cors = require('cors');
 const passport = require('passport');
 const session = require('express-session');
 const cookieParser = require('cookie-parser');
+const rateLimit = require('express-rate-limit');
 const { connectDB } = require('./config/database');
 
 // Initialize Express
 const app = express();
 
 // Render sits behind a reverse proxy — without this, req.ip is always the
-// proxy's IP, which would make the AI chat rate limiter useless.
+// proxy's IP, which would make the rate limiters useless.
 app.set('trust proxy', 1);
 
-// Security headers — adds X-Frame-Options, X-Content-Type-Options,
-// Referrer-Policy, HSTS, etc. CSP is intentionally permissive on
-// unsafe-inline since the frontend relies heavily on inline <style> and
-// <script> attributes; tightening this further would need a broader
-// frontend refactor (nonces/hashes) to avoid breaking pages.
 app.use(helmet({
     contentSecurityPolicy: {
         directives: {
@@ -40,8 +36,8 @@ connectDB();
 
 // ==================== MIDDLEWARE ====================
 
-app.use(express.json({ limit: '20mb' }));
-app.use(express.urlencoded({ limit: '20mb', extended: true }));
+app.use(express.json({ limit: '5mb' }));
+app.use(express.urlencoded({ limit: '5mb', extended: true }));
 app.use(cookieParser());
 
 // CORS Configuration
@@ -93,6 +89,15 @@ if (process.env.NODE_ENV === 'development') {
         next();
     });
 }
+
+// Rate limit auth endpoints (login, signup, OTP, password reset)
+app.use('/api/auth', rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 30,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: 'Too many attempts, try again later.' }
+}));
 
 // ==================== ROUTES ====================
 
@@ -158,7 +163,6 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 
 const server = app.listen(PORT, () => {
-    console.log('');
     console.log('================================================');
     console.log('🚀 RentVoro Backend Server Started');
     console.log('================================================');
@@ -166,54 +170,8 @@ const server = app.listen(PORT, () => {
     console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
     console.log(`📊 MongoDB Atlas: ${process.env.MONGODB_URI ? '✅ Configured' : '❌ Not configured'}`);
     console.log(`🔐 Google OAuth: ${process.env.GOOGLE_CLIENT_ID ? '✅' : '❌'}`);
-    console.log(`💳 Stripe: ${process.env.STRIPE_SECRET_KEY ? '✅' : '❌'}`);
     console.log(`☁️  Cloudinary: ${process.env.CLOUDINARY_CLOUD_NAME ? '✅' : '❌'}`);
     console.log('================================================');
-    console.log('');
-    console.log('Available Endpoints:');
-    console.log('  GET    /                           - API Info');
-    console.log('  GET    /health                     - Health Check');
-    console.log('  POST   /api/auth/register          - Register User');
-    console.log('  POST   /api/auth/login             - Login User');
-    console.log('  GET    /api/auth/me                - Get Current User');
-    console.log('  PUT    /api/auth/updateprofile     - Update Profile');
-    console.log('  POST   /api/auth/logout            - Logout');
-    console.log('  DELETE /api/auth/deleteaccount     - Delete Account');
-    console.log('  GET    /api/auth/google            - Google OAuth');
-    console.log('  GET    /api/items                  - Browse Items');
-    console.log('  POST   /api/items                  - Add Item');
-    console.log('  GET    /api/items/my-items         - My Items');
-    console.log('  GET    /api/items/:id              - Single Item');
-    console.log('  PUT    /api/items/:id              - Update Item');
-    console.log('  DELETE /api/items/:id              - Delete Item');
-    console.log('  POST   /api/payments/create-order  - Create Payment');
-    console.log('  POST   /api/payments/verify        - Verify Payment');
-    console.log('  GET    /api/payments/history        - Payment History');
-    console.log('  POST   /api/requests               - Submit Request');
-    console.log('  GET    /api/requests/incoming      - Incoming Requests');
-    console.log('  GET    /api/requests/outgoing      - Outgoing Requests');
-    console.log('  POST   /api/requests/cancel-by-item- Cancel by Item');
-    console.log('  PUT    /api/requests/:id/approve   - Approve Request');
-    console.log('  PUT    /api/requests/:id/reject    - Reject Request');
-    console.log('  PUT    /api/requests/:id/cancel    - Cancel Request');
-    console.log('  GET    /api/messages/inbox         - Message Inbox');
-    console.log('  GET    /api/messages/conversation  - Get Conversation');
-    console.log('  POST   /api/messages/send          - Send Message');
-    console.log('  POST   /api/messages/read          - Mark Read');
-    console.log('  POST   /api/admin/login            - Admin Login');
-    console.log('  GET    /api/admin/admins           - List Admins');
-    console.log('  POST   /api/admin/admins           - Create Admin');
-    console.log('  PUT    /api/admin/admins/:id       - Update Admin');
-    console.log('  DELETE /api/admin/admins/:id       - Delete Admin');
-    console.log('  GET    /api/admin/users            - List Users');
-    console.log('  DELETE /api/admin/users/:id        - Delete User');
-    console.log('  GET    /api/admin/items            - List Items');
-    console.log('  DELETE /api/admin/items/:id        - Delete Item');
-    console.log('  GET    /api/admin/stats            - Platform Stats');
-    console.log('  POST   /api/upload/images          - Upload to Cloudinary');
-    console.log('  DELETE /api/upload/images/:id      - Delete Cloudinary Image');
-    console.log('================================================');
-    console.log('');
 });
 
 // Handle unhandled promise rejections
